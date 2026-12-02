@@ -1,0 +1,23 @@
+=== 00_decode: our 1.5B GPT without and with a KV cache
+GPT 1.5b: 3.12 GB of BF16 weights, batch 64, prompt 512, 64 new tokens
+cached vs recomputed logits for the same tokens: largest difference 0.078 (logits up to 4.3); same next token at 96.0 % of positions
+without KV cache:  14.08 s,  220.0 ms per token
+with KV cache:      3.74 s,   56.3 ms per token after a 193 ms prefill
+KV cache: 11305.0 MB for 64 x 576 tokens = 307 kB per token (2 x 48 layers x 1600 x 2 B = 307 kB)
+weights / measured time per token = 55 GB/s (HBM peak 2,396 GB/s)
+(92 s)
+=== 10_kv_size: Qwen3-8B
+layers 36, KV heads 8 (query heads 32), head dim 128
+KV cache: 2 x 36 x 8 x 128 x 2 B = 147,456 B = 144 KiB per token
+weights: 16.38 GB (safetensors files)
+  one request of  1,000 tokens:   0.15 GB of KV
+  one request of  8,192 tokens:   1.21 GB of KV
+  one request of 32,768 tokens:   4.83 GB of KV
+0.9 x 94 GB - weights = 68.2 GB -> about 462,636 tokens of KV (before activations)
+(92 s)
+=== 20_batch: Qwen3-8B decode at batch 1 and 64 (eager mode: no CUDA graphs, starts fast)
+(EngineCore pid=188) INFO 12-03 06:22:55 [kv_cache_utils.py:1168] GPU KV cache size: 474,112 tokens, Maximum concurrency for 10,240 tokens per request: 46.30x
+engine start 71.9 s
+decode tp=1 batch    1:       62 tokens/s,  16.25 ms per step (4.16 s for 256 tokens each; prefill+first 16 ms)
+decode tp=1 batch   64:     3979 tokens/s,  15.38 ms per step (4.12 s for 256 tokens each; prefill+first 195 ms)
+job: 288 s

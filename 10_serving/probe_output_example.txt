@@ -1,0 +1,133 @@
+# Class measurements of Lecture 10 on TSUBAME4.0, one H100 (gpu_1) per job, vLLM 0.34.0, 2026-12-03.
+# Collected from several jobs that ran the parts of probe.sh (and 00_decode.py / 50_quality.py); INFO and WARNING lines removed.
+
+=== 20_batch.py runs, prefix caching off (job 9660809)
+engine start 118.6 s
+decode tp=1 batch    1:      119 tokens/s,   8.40 ms per step (2.15 s for 256 tokens each; prefill+first 12 ms)
+decode tp=1 batch    4:      454 tokens/s,   8.78 ms per step (2.26 s for 256 tokens each; prefill+first 17 ms)
+decode tp=1 batch   16:     1753 tokens/s,   8.97 ms per step (2.34 s for 256 tokens each; prefill+first 50 ms)
+decode tp=1 batch   64:     5840 tokens/s,  10.26 ms per step (2.81 s for 256 tokens each; prefill+first 190 ms)
+decode tp=1 batch  256:    14189 tokens/s,  15.21 ms per step (4.62 s for 256 tokens each; prefill+first 741 ms)
+prefill tp=1    512 tokens:    16.0 ms,     31997 tokens/s
+prefill tp=1   2048 tokens:    50.1 ms,     40858 tokens/s
+prefill tp=1   8192 tokens:   217.0 ms,     37753 tokens/s
+engine start 43.4 s
+decode tp=1 quant=fp8 batch    1:      186 tokens/s,   5.35 ms per step (1.37 s for 256 tokens each; prefill+first 9 ms)
+decode tp=1 quant=fp8 batch   16:     2763 tokens/s,   5.64 ms per step (1.48 s for 256 tokens each; prefill+first 44 ms)
+decode tp=1 quant=fp8 batch   64:     8657 tokens/s,   6.92 ms per step (1.89 s for 256 tokens each; prefill+first 127 ms)
+decode tp=1 quant=fp8 batch  256:    17719 tokens/s,  12.50 ms per step (3.70 s for 256 tokens each; prefill+first 511 ms)
+prefill tp=1 quant=fp8   8192 tokens:   154.9 ms,     52893 tokens/s
+engine start 44.1 s
+decode tp=1 kv=fp8 batch    1:      118 tokens/s,   8.49 ms per step (2.18 s for 256 tokens each; prefill+first 12 ms)
+decode tp=1 kv=fp8 batch   64:     6015 tokens/s,   9.92 ms per step (2.72 s for 256 tokens each; prefill+first 194 ms)
+decode tp=1 kv=fp8 batch  256:    15714 tokens/s,  13.41 ms per step (4.17 s for 256 tokens each; prefill+first 751 ms)
+engine start 61.3 s
+decode tp=1 spec k=4 batch    1:      245 tokens/s,   4.06 ms per step (1.05 s for 256 tokens each; prefill+first 12 ms)
+decode tp=1 spec k=4 batch   16:     3069 tokens/s,   5.13 ms per step (1.33 s for 256 tokens each; prefill+first 26 ms)
+decode tp=1 spec k=4 batch   64:     8386 tokens/s,   7.49 ms per step (1.95 s for 256 tokens each; prefill+first 45 ms)
+spec: 5632 draft steps, 22528 tokens drafted, 15234 accepted (67.6 %), 3.70 tokens per target step
+engine start 38.8 s
+decode tp=1 text batch    1:      119 tokens/s,   8.39 ms per step (2.15 s for 256 tokens each; prefill+first 11 ms)
+decode tp=1 text batch   16:     1812 tokens/s,   8.78 ms per step (2.26 s for 256 tokens each; prefill+first 22 ms)
+decode tp=1 text batch   64:     6430 tokens/s,   9.35 ms per step (2.55 s for 256 tokens each; prefill+first 164 ms)
+
+=== 40_continuous.py (job 9660642)
+512 requests, replies of 16-1024 tokens (152,976 tokens), 64 slots
+static batching:      77.59 s,    1972 tokens/s (slots busy 29 % of steps)
+continuous batching:  32.76 s,    4670 tokens/s, 2.37x
+
+=== vllm serve + vllm bench serve, 1,000 requests per rate (job 9660852)
+rate 32 | Successful requests:                     1000      
+rate 32 | Request rate configured (RPS):           32.00     
+rate 32 | Benchmark duration (s):                  35.56     
+rate 32 | Request throughput (req/s):              28.12     
+rate 32 | Request goodput (req/s):                 28.12     
+rate 32 | Output token throughput (tok/s):         7198.64   
+rate 32 | Mean TTFT (ms):                          103.05    
+rate 32 | Median TTFT (ms):                        100.54    
+rate 32 | P50 TTFT (ms):                           100.54    
+rate 32 | P99 TTFT (ms):                           185.38    
+rate 32 | Mean TPOT (ms):                          27.99     
+rate 32 | Median TPOT (ms):                        29.12     
+rate 32 | P50 TPOT (ms):                           29.12     
+rate 32 | P99 TPOT (ms):                           33.98     
+rate 48 | Successful requests:                     1000      
+rate 48 | Request rate configured (RPS):           48.00     
+rate 48 | Benchmark duration (s):                  32.59     
+rate 48 | Request throughput (req/s):              30.68     
+rate 48 | Request goodput (req/s):                 2.49      
+rate 48 | Output token throughput (tok/s):         7855.20   
+rate 48 | Mean TTFT (ms):                          722.96    
+rate 48 | Median TTFT (ms):                        244.72    
+rate 48 | P50 TTFT (ms):                           244.72    
+rate 48 | P99 TTFT (ms):                           5410.37   
+rate 48 | Mean TPOT (ms):                          59.28     
+rate 48 | Median TPOT (ms):                        63.30     
+rate 48 | P50 TPOT (ms):                           63.30     
+rate 48 | P99 TPOT (ms):                           75.18     
+rate 64 | Successful requests:                     1000      
+rate 64 | Request rate configured (RPS):           64.00     
+rate 64 | Benchmark duration (s):                  32.70     
+rate 64 | Request throughput (req/s):              30.58     
+rate 64 | Request goodput (req/s):                 0.00      
+rate 64 | Output token throughput (tok/s):         7828.66   
+rate 64 | Mean TTFT (ms):                          2464.77   
+rate 64 | Median TTFT (ms):                        328.23    
+rate 64 | P50 TTFT (ms):                           328.23    
+rate 64 | P99 TTFT (ms):                           10870.72  
+rate 64 | Mean TPOT (ms):                          65.61     
+rate 64 | Median TPOT (ms):                        72.67     
+rate 64 | P50 TPOT (ms):                           72.67     
+rate 64 | P99 TPOT (ms):                           82.32     
+rate 96 | Successful requests:                     1000      
+rate 96 | Request rate configured (RPS):           96.00     
+rate 96 | Benchmark duration (s):                  33.74     
+rate 96 | Request throughput (req/s):              29.64     
+rate 96 | Request goodput (req/s):                 0.00      
+rate 96 | Output token throughput (tok/s):         7588.08   
+rate 96 | Mean TTFT (ms):                          4010.73   
+rate 96 | Median TTFT (ms):                        1348.34   
+rate 96 | P50 TTFT (ms):                           1348.34   
+rate 96 | P99 TTFT (ms):                           17158.84  
+rate 96 | Mean TPOT (ms):                          74.15     
+rate 96 | Median TPOT (ms):                        84.33     
+rate 96 | P50 TPOT (ms):                           84.33     
+rate 96 | P99 TPOT (ms):                           87.11     
+rate 128 | Successful requests:                     1000      
+rate 128 | Request rate configured (RPS):           128.00    
+rate 128 | Benchmark duration (s):                  33.72     
+rate 128 | Request throughput (req/s):              29.65     
+rate 128 | Request goodput (req/s):                 0.00      
+rate 128 | Output token throughput (tok/s):         7590.93   
+rate 128 | Mean TTFT (ms):                          5222.79   
+rate 128 | Median TTFT (ms):                        2601.19   
+rate 128 | P50 TTFT (ms):                           2601.19   
+rate 128 | P99 TTFT (ms):                           19717.35  
+rate 128 | Mean TPOT (ms):                          74.12     
+rate 128 | Median TPOT (ms):                        84.14     
+rate 128 | P50 TPOT (ms):                           84.14     
+rate 128 | P99 TPOT (ms):                           87.35     
+GPU KV cache size: 472,064 tokens, Maximum concurrency for 4,096 tokens per request: 115.25x
+
+=== 00_decode.py, batch 64, 64 new tokens, prompt 64-960 (job 9660957)
+GPT 1.5b: 3.12 GB of BF16 weights, batch 64, prompt 64, 64 new tokens
+without KV cache:   3.19 s,   49.8 ms per token
+with KV cache:      4.04 s,   63.7 ms per token after a 26 ms prefill
+KV cache: 2496.9 MB for 64 x 128 tokens = 305 kB per token (2 x 48 layers x 1600 x 2 B = 307 kB)
+GPT 1.5b: 3.12 GB of BF16 weights, batch 64, prompt 192, 64 new tokens
+without KV cache:   5.87 s,   91.7 ms per token
+with KV cache:      2.90 s,   44.9 ms per token after a 76 ms prefill
+KV cache: 5013.5 MB for 64 x 256 tokens = 306 kB per token (2 x 48 layers x 1600 x 2 B = 307 kB)
+GPT 1.5b: 3.12 GB of BF16 weights, batch 64, prompt 448, 64 new tokens
+without KV cache:  12.49 s,  195.1 ms per token
+with KV cache:      2.98 s,   44.6 ms per token after a 172 ms prefill
+KV cache: 10046.7 MB for 64 x 512 tokens = 307 kB per token (2 x 48 layers x 1600 x 2 B = 307 kB)
+GPT 1.5b: 3.12 GB of BF16 weights, batch 64, prompt 960, 64 new tokens
+without KV cache:  25.70 s,  401.5 ms per token
+with KV cache:      4.88 s,   71.2 ms per token after a 389 ms prefill
+KV cache: 20113.0 MB for 64 x 1024 tokens = 307 kB per token (2 x 48 layers x 1600 x 2 B = 307 kB)
+
+=== 50_quality.py, GSM8K first 500 test questions, greedy (job 9660998; answers rescored with the current answer pattern)
+quality BF16: GSM8K 304/500 = 60.8 % correct (10 answers without "Answer")
+quality quant=fp8: GSM8K 280/500 = 56.0 % correct (8 without "Answer")
+quality kv=fp8: GSM8K 267/500 = 53.4 % correct (10 without "Answer")
