@@ -14,7 +14,7 @@ Student ID:
 | Lecture 6  | Node-level optimization and parallelism     | 06_node     |
 | Lecture 7  | Distributed training strategies             | 07_distributed |
 | Lecture 8  | Interconnect and scaling measurement        | 08_scaling  |
-| Lecture 9  | Data pipeline and I/O                       |             |
+| Lecture 9  | Data pipeline and I/O                       | 09_data_io  |
 | Lecture 10 | Inference and serving                       |             |
 | Lecture 11 | RL / agent training compute                 |             |
 | Lecture 12 | AI for Science                              |             |
@@ -53,6 +53,7 @@ git push origin main
 | 6 | `06_node/my_train.py` (start from a copy of `30_train.py`) |
 | 7 | `07_distributed/my_train.py` (start from a copy of `50_train.py`) |
 | 8 | `08_scaling/my_model.py` (start from a copy of `30_model.py`) and `08_scaling/homework.md` |
+| 9 | `09_data_io/my_loader.py` (start from a copy of `70_loader.py`) and `09_data_io/homework.md` |
 
 ## Building on TSUBAME4.0
 

@@ -1,0 +1,80 @@
+=== 10_mpi_io: one 2 GB file written by P ranks, and one file per rank
+# /gs/bs/tga-hpc-lecture/class-9649413
+indep P=1 2000 MB: 1.885 s (1.06 GB/s)
+coll  P=1 2000 MB: 1.872 s (1.07 GB/s)
+indep P=4 2000 MB: 1.548 s (1.29 GB/s)
+coll  P=4 2000 MB: 1.918 s (1.04 GB/s)
+indep P=16 2000 MB: 1.593 s (1.26 GB/s)
+coll  P=16 2000 MB: 1.834 s (1.09 GB/s)
+indep P=64 2000 MB: 1.761 s (1.14 GB/s)
+coll  P=64 2000 MB: 2.220 s (0.90 GB/s)
+files P=4 2000 MB: 0.534 s (3.75 GB/s)
+files P=16 2000 MB: 0.396 s (5.05 GB/s)
+files P=64 2000 MB: 0.363 s (5.51 GB/s)
+# /gs/bs/tga-hpc-lecture/class-9649413/s8
+indep P=1 2000 MB: 1.898 s (1.05 GB/s)
+coll  P=1 2000 MB: 1.878 s (1.07 GB/s)
+indep P=4 2000 MB: 1.564 s (1.28 GB/s)
+coll  P=4 2000 MB: 1.102 s (1.81 GB/s)
+indep P=16 2000 MB: 1.188 s (1.68 GB/s)
+coll  P=16 2000 MB: 1.164 s (1.72 GB/s)
+indep P=64 2000 MB: 1.391 s (1.44 GB/s)
+coll  P=64 2000 MB: 1.556 s (1.29 GB/s)
+files P=4 2000 MB: 0.525 s (3.81 GB/s)
+files P=16 2000 MB: 0.361 s (5.55 GB/s)
+files P=64 2000 MB: 0.375 s (5.34 GB/s)
+# /gs/fs/tga-hpc-lecture/class-9649413
+indep P=1 2000 MB: 1.966 s (1.02 GB/s)
+coll  P=1 2000 MB: 1.923 s (1.04 GB/s)
+indep P=4 2000 MB: 2.127 s (0.94 GB/s)
+coll  P=4 2000 MB: 1.897 s (1.05 GB/s)
+indep P=16 2000 MB: 1.475 s (1.36 GB/s)
+coll  P=16 2000 MB: 1.949 s (1.03 GB/s)
+indep P=64 2000 MB: 1.758 s (1.14 GB/s)
+coll  P=64 2000 MB: 2.153 s (0.93 GB/s)
+files P=4 2000 MB: 0.566 s (3.53 GB/s)
+files P=16 2000 MB: 0.331 s (6.05 GB/s)
+files P=64 2000 MB: 0.327 s (6.12 GB/s)
+# /local/9649413
+indep P=1 2000 MB: 1.855 s (1.08 GB/s)
+coll  P=1 2000 MB: 1.923 s (1.04 GB/s)
+indep P=4 2000 MB: 2.035 s (0.98 GB/s)
+coll  P=4 2000 MB: 2.341 s (0.85 GB/s)
+indep P=16 2000 MB: 3.666 s (0.55 GB/s)
+coll  P=16 2000 MB: 4.692 s (0.43 GB/s)
+indep P=64 2000 MB: 4.329 s (0.46 GB/s)
+coll  P=64 2000 MB: 4.700 s (0.43 GB/s)
+files P=4 2000 MB: 2.276 s (0.88 GB/s)
+files P=16 2000 MB: 2.031 s (0.98 GB/s)
+files P=64 2000 MB: 2.310 s (0.87 GB/s)
+=== 20_tokenize: 100,000 documents into shards of 4 M tokens
+read+decode parquet: 100000 documents, 482.4 MB of text in 4.16 s (116 MB/s)
+wrote 104,502,916 tokens in 27 shards in 14.6 s
+105M	/gs/bs/tga-hpc-lecture/class-9649413/shards
+=== 30_files: 20,000 small files on Lustre and on the node SSD
+create 20000 files of 4 KiB: 40.95 s (488 files/s); one file of 82 MB: 0.12 s
+create 20000 files of 4 KiB: 0.63 s (31737 files/s); one file of 82 MB: 0.16 s
+read 20000 small files (82 MB): 0.23 s (87169 files/s, 357.0 MB/s); one file (82 MB): 0.019 s (4343 MB/s)
+=== 50_feed (Exercise 2)
+feed synthetic     workers: step   315.7 ms = wait for data     0.6 + compute  315.3 ms,    103790 tokens/s, first batch 0.13 s
+feed shards      0 workers: step   314.6 ms = wait for data     0.8 + compute  313.9 ms,    104153 tokens/s, first batch 0.35 s
+feed shards      1 workers: step   314.6 ms = wait for data     0.4 + compute  314.3 ms,    104160 tokens/s, first batch 0.00 s
+feed shards      4 workers: step   314.7 ms = wait for data     0.4 + compute  314.3 ms,    104141 tokens/s, first batch 0.00 s
+feed text        0 workers: step   318.6 ms = wait for data     4.1 + compute  314.6 ms,    102860 tokens/s, first batch 0.39 s; per step on one rank: parquet read+decode    0.0 ms, tokenize    2.3 ms (CPU time in workers)
+feed text        1 workers: step   314.3 ms = wait for data     0.7 + compute  313.7 ms,    104271 tokens/s, first batch 0.00 s; per step on one rank: parquet read+decode    0.0 ms, tokenize    2.8 ms (CPU time in workers)
+feed text        4 workers: step   314.4 ms = wait for data     0.6 + compute  313.9 ms,    104211 tokens/s, first batch 0.00 s; per step on one rank: parquet read+decode    0.0 ms, tokenize    2.7 ms (CPU time in workers)
+feed text        8 workers: step   314.6 ms = wait for data     0.6 + compute  314.0 ms,    104157 tokens/s, first batch 0.00 s; per step on one rank: parquet read+decode    4.1 ms, tokenize    3.1 ms (CPU time in workers)
+=== 60_checkpoint (Exercises 3 and 4)
+save  /local/9649413/ckpt: 19.03 GB in 21.30 s (0.89 GB/s)
+async /local/9649413/ckpt: training blocked 1.27 s, background write 16.54 s more, 61 training steps meanwhile at 271 ms (no save: 234 ms)
+load  /local/9649413/ckpt: 1.78 s (10.72 GB/s)
+save  /gs/bs/tga-hpc-lecture/class-9649413/ckpt: 19.03 GB in 6.80 s (2.80 GB/s)
+async /gs/bs/tga-hpc-lecture/class-9649413/ckpt: training blocked 1.15 s, background write 17.95 s more, 72 training steps meanwhile at 249 ms (no save: 235 ms)
+load  /gs/bs/tga-hpc-lecture/class-9649413/ckpt: 2.66 s (7.14 GB/s)
+save  /gs/bs/tga-hpc-lecture/class-9649413/s8/ckpt: 19.03 GB in 7.24 s (2.63 GB/s)
+async /gs/bs/tga-hpc-lecture/class-9649413/s8/ckpt: training blocked 0.89 s, background write 18.45 s more, 74 training steps meanwhile at 249 ms (no save: 236 ms)
+load  /gs/bs/tga-hpc-lecture/class-9649413/s8/ckpt: 2.71 s (7.02 GB/s)
+torch.save one writer /local/9649413: gather to CPU 3.35 s, write 19.01 GB in 20.25 s (0.94 GB/s)
+torch.save one writer /gs/bs/tga-hpc-lecture/class-9649413: gather to CPU 3.05 s, write 19.01 GB in 20.53 s (0.93 GB/s)
+torch.save one writer /gs/bs/tga-hpc-lecture/class-9649413/s8: gather to CPU 2.58 s, write 19.01 GB in 21.13 s (0.90 GB/s)
+parameters 1.56 B: FP32 weights 6.2 GB + Adam m, v 12.5 GB = 18.7 GB
