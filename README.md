@@ -16,7 +16,7 @@ Student ID:
 | Lecture 8  | Interconnect and scaling measurement        | 08_scaling  |
 | Lecture 9  | Data pipeline and I/O                       | 09_data_io  |
 | Lecture 10 | Inference and serving                       | 10_serving  |
-| Lecture 11 | RL / agent training compute                 |             |
+| Lecture 11 | RL / agent training compute                 | 11_rl       |
 | Lecture 12 | AI for Science                              |             |
 | Lecture 13 | Failure diagnosis and reproducibility       |             |
 | Lecture 14 | Autonomous experiment loops and resources   |             |
@@ -55,6 +55,7 @@ git push origin main
 | 8 | `08_scaling/my_model.py` (start from a copy of `30_model.py`) and `08_scaling/homework.md` |
 | 9 | `09_data_io/my_loader.py` (start from a copy of `70_loader.py`) and `09_data_io/homework.md` |
 | 10 | `10_serving/my_spec.py` (start from a copy of `70_spec.py`) and `10_serving/homework.md` |
+| 11 | `11_rl/my_grpo.py` (start from a copy of `70_grpo.py`) and `11_rl/homework.md` |
 
 ## Building on TSUBAME4.0
 
