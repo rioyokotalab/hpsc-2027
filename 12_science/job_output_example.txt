@@ -1,0 +1,15 @@
+# Class run on the lab RTX A6000 (2026-12-03): the same steps as job.sh. gen.py line from job 163236, eval.py from job 163262.
+{"ev": "gen", "seconds": 51.11734856409021, "shape": [200, 64, 64, 51], "args": {"n": 200, "batch": 200, "s": 64, "dt": 0.001, "nu": 0.001, "T": 50.0, "seed": 21, "fp64": 1, "out_s": 64, "out": "data/c_test.pt"}}
+{"ev": "setup", "gpu": "NVIDIA RTX A6000", "data": "data/c_test.pt", "flows": 200, "grid": 64, "T": 50}
+{"ev": "fno", "err": 0.025968041270971298, "mean_drift": 0.012251760810613632, "s_per_flow_batch": 0.0037368938454892487, "s_one_flow": 0.09562101517803967}
+{"ev": "solver", "s": 64, "dt": 0.001, "err": 0.0015500932931900024, "s_per_flow_batch": 0.07059832394472323, "s_one_flow": 13.803889695554972, "finite": true}
+{"ev": "solver", "s": 32, "dt": 0.005, "err": 0.002983083948493004, "s_per_flow_batch": 0.014632790720788762, "s_one_flow": 2.8600397519767284, "finite": true}
+{"ev": "solver", "s": 32, "dt": 0.01, "err": 0.006683267652988434, "s_per_flow_batch": 0.007344815329415724, "s_one_flow": 1.4137598918750882, "finite": true}
+{"ev": "solver", "s": 32, "dt": 0.02, "err": 0.014167356304824352, "s_per_flow_batch": 0.0036729843658395113, "s_one_flow": 0.714776199311018, "finite": true}
+{"ev": "solver", "s": 32, "dt": 0.025, "err": 0.017851905897259712, "s_per_flow_batch": 0.0029531875345855953, "s_one_flow": 0.5770434509031475, "finite": true}
+{"ev": "solver", "s": 24, "dt": 0.02, "err": 0.014222943224012852, "s_per_flow_batch": 0.0036050035909283907, "s_one_flow": 0.7204466499388218, "finite": true}
+{"ev": "solver", "s": 24, "dt": 0.025, "err": 0.01789739727973938, "s_per_flow_batch": 0.0028792164206970484, "s_one_flow": 0.5699964589439332, "finite": true}
+{"ev": "solver", "s": 16, "dt": 0.02, "err": 0.020730460062623024, "s_per_flow_batch": 0.0036044715892057867, "s_one_flow": 0.7126342039555311, "finite": true}
+{"ev": "solver", "s": 16, "dt": 0.025, "err": 0.023374244570732117, "s_per_flow_batch": 0.0028790920204482973, "s_one_flow": 0.5722799454815686, "finite": true}
+{"ev": "solver", "s": 32, "dt": 0.05, "err": NaN, "s_per_flow_batch": 0.0014714558003470302, "s_one_flow": 0.29285495402291417, "finite": false}
+{"ev": "solver", "s": 16, "dt": 0.05, "err": 0.0395907387137413, "s_per_flow_batch": 0.0014447711501270532, "s_one_flow": 0.2910699578933418, "finite": true}
