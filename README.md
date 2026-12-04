@@ -19,7 +19,7 @@ Student ID:
 | Lecture 11 | RL / agent training compute                 | 11_rl       |
 | Lecture 12 | AI for Science                              | 12_science  |
 | Lecture 13 | Failure diagnosis and reproducibility       | 13_failures |
-| Lecture 14 | Autonomous experiment loops and resources   |             |
+| Lecture 14 | Autonomous experiment loops and resources   | 14_loops    |
 
 ## Submitting homework
 

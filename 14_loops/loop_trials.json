@@ -1,0 +1,586 @@
+{
+ "sigma": 0.00265,
+ "sigma_from": "15 runs of the unchanged train.py, lab A100 80GB PCIe",
+ "gpu": "lab NVIDIA A100 80GB PCIe",
+ "budget_s": 300,
+ "trials": [
+  {
+   "commit": "be3b059",
+   "parent": null,
+   "desc": "baseline",
+   "loop_status": "keep",
+   "loop_val": 1.119943,
+   "rerun_val": [
+    1.121908,
+    1.124956,
+    1.119451
+   ],
+   "rerun_test": [
+    1.121223,
+    1.124437,
+    1.119016
+   ]
+  },
+  {
+   "commit": "a7c0a82",
+   "parent": "be3b059",
+   "desc": "Lengthened LR warmdown from 0.5 to 0.6 of the budget.",
+   "loop_status": "discard",
+   "loop_val": 1.12046,
+   "rerun_val": [
+    1.119686,
+    1.123665,
+    1.117615
+   ],
+   "rerun_test": [
+    1.119134,
+    1.123147,
+    1.117083
+   ]
+  },
+  {
+   "commit": "f19240f",
+   "parent": "be3b059",
+   "desc": "Raised Muon matrix LR from 0.04 to 0.05.",
+   "loop_status": "discard",
+   "loop_val": 1.1234,
+   "rerun_val": [
+    1.117347,
+    1.120801,
+    1.119422
+   ],
+   "rerun_test": [
+    1.116778,
+    1.120256,
+    1.118852
+   ]
+  },
+  {
+   "commit": "51a0f2f",
+   "parent": "be3b059",
+   "desc": "Lowered Muon matrix LR from 0.04 to 0.03.",
+   "loop_status": "discard",
+   "loop_val": 1.123694,
+   "rerun_val": [
+    1.12658,
+    1.123267,
+    1.122123
+   ],
+   "rerun_test": [
+    1.125996,
+    1.122771,
+    1.121564
+   ]
+  },
+  {
+   "commit": "38e2027",
+   "parent": "be3b059",
+   "desc": "Lowered Muon weight decay from 0.2 to 0.1.",
+   "loop_status": "discard",
+   "loop_val": 1.12298,
+   "rerun_val": [
+    1.121927,
+    1.125404,
+    1.119574
+   ],
+   "rerun_test": [
+    1.121262,
+    1.12483,
+    1.119105
+   ]
+  },
+  {
+   "commit": "483ad4f",
+   "parent": "be3b059",
+   "desc": "Doubled lm_head (unembedding) Adam LR from 0.004 to 0.008.",
+   "loop_status": "discard",
+   "loop_val": 1.121834,
+   "rerun_val": [
+    1.122376,
+    1.126888,
+    1.114868
+   ],
+   "rerun_test": [
+    1.121803,
+    1.126263,
+    1.114325
+   ]
+  },
+  {
+   "commit": "9f4a14a",
+   "parent": "be3b059",
+   "desc": "Raised token embedding Adam LR from 0.6 to 0.8.",
+   "loop_status": "keep",
+   "loop_val": 1.119777,
+   "rerun_val": [
+    1.126441,
+    1.125132,
+    1.119062
+   ],
+   "rerun_test": [
+    1.125808,
+    1.124461,
+    1.118513
+   ]
+  },
+  {
+   "commit": "61c5f7c",
+   "parent": "9f4a14a",
+   "desc": "Lowered per-layer scalar Adam LR from 0.5 to 0.3.",
+   "loop_status": "discard",
+   "loop_val": 1.130443,
+   "rerun_val": [
+    1.125355,
+    1.127787,
+    1.128145
+   ],
+   "rerun_test": [
+    1.124766,
+    1.127265,
+    1.127623
+   ]
+  },
+  {
+   "commit": "7f11671",
+   "parent": "9f4a14a",
+   "desc": "Lowered lm_head (unembedding) Adam LR from 0.004 to 0.003.",
+   "loop_status": "discard",
+   "loop_val": 1.125977,
+   "rerun_val": [
+    1.124127,
+    1.129073,
+    1.121593
+   ],
+   "rerun_test": [
+    1.123577,
+    1.128514,
+    1.121089
+   ]
+  },
+  {
+   "commit": "8c730c1",
+   "parent": "9f4a14a",
+   "desc": "Raised per-layer scalar Adam LR from 0.5 to 0.7.",
+   "loop_status": "discard",
+   "loop_val": 1.121874,
+   "rerun_val": [
+    1.130241,
+    1.127356,
+    1.124413
+   ],
+   "rerun_test": [
+    1.129611,
+    1.126846,
+    1.123858
+   ]
+  },
+  {
+   "commit": "efa111c",
+   "parent": "9f4a14a",
+   "desc": "Raised token embedding Adam LR from 0.8 to 1.0.",
+   "loop_status": "discard",
+   "loop_val": 1.122395,
+   "rerun_val": [
+    1.127652,
+    1.125746,
+    1.120167
+   ],
+   "rerun_test": [
+    1.127059,
+    1.125234,
+    1.119641
+   ]
+  },
+  {
+   "commit": "3eb4058",
+   "parent": "9f4a14a",
+   "desc": "Changed Adam beta1 from 0.8 to 0.9.",
+   "loop_status": "discard",
+   "loop_val": 1.122916,
+   "rerun_val": [
+    1.127503,
+    1.128918,
+    1.122491
+   ],
+   "rerun_test": [
+    1.126843,
+    1.128312,
+    1.121917
+   ]
+  },
+  {
+   "commit": "d0a2088",
+   "parent": "9f4a14a",
+   "desc": "Shortened LR warmdown ratio from 0.5 to 0.4.",
+   "loop_status": "discard",
+   "loop_val": 1.120718,
+   "rerun_val": [
+    1.125554,
+    1.12714,
+    1.12132
+   ],
+   "rerun_test": [
+    1.125008,
+    1.126606,
+    1.120759
+   ]
+  },
+  {
+   "commit": "6837bb8",
+   "parent": "9f4a14a",
+   "desc": "Set FINAL_LR_FRAC from 0.0 to 0.05.",
+   "loop_status": "keep",
+   "loop_val": 1.117976,
+   "rerun_val": [
+    1.122771,
+    1.122977,
+    1.11765
+   ],
+   "rerun_test": [
+    1.122214,
+    1.122389,
+    1.117097
+   ]
+  },
+  {
+   "commit": "4d3d5dd",
+   "parent": "6837bb8",
+   "desc": "Raised FINAL_LR_FRAC from 0.05 to 0.1.",
+   "loop_status": "discard",
+   "loop_val": 1.119784,
+   "rerun_val": [
+    1.122787,
+    1.123257,
+    1.117274
+   ],
+   "rerun_test": [
+    1.122115,
+    1.122655,
+    1.116674
+   ]
+  },
+  {
+   "commit": "17d7b0d",
+   "parent": "6837bb8",
+   "desc": "Raised Muon weight decay from 0.2 to 0.3.",
+   "loop_status": "keep",
+   "loop_val": 1.116428,
+   "rerun_val": [
+    1.1227,
+    1.121594,
+    1.119186
+   ],
+   "rerun_test": [
+    1.122041,
+    1.121008,
+    1.118665
+   ]
+  },
+  {
+   "commit": "5106639",
+   "parent": "17d7b0d",
+   "desc": "Raised Muon weight decay from 0.3 to 0.4.",
+   "loop_status": "discard",
+   "loop_val": 1.116806,
+   "rerun_val": [
+    1.121866,
+    1.122193,
+    1.118949
+   ],
+   "rerun_test": [
+    1.121216,
+    1.121707,
+    1.11847
+   ]
+  },
+  {
+   "commit": "d43b1fb",
+   "parent": "17d7b0d",
+   "desc": "Changed Adam beta2 from 0.95 to 0.99.",
+   "loop_status": "discard",
+   "loop_val": 1.118719,
+   "rerun_val": [
+    1.125998,
+    1.125224,
+    1.120555
+   ],
+   "rerun_test": [
+    1.125329,
+    1.124674,
+    1.12
+   ]
+  },
+  {
+   "commit": "139c0c4",
+   "parent": "17d7b0d",
+   "desc": "Changed DEPTH from 8 to 10 layers.",
+   "loop_status": "discard",
+   "loop_val": 1.16835,
+   "rerun_val": [
+    1.168084,
+    1.169365,
+    1.169773
+   ],
+   "rerun_test": [
+    1.167526,
+    1.168762,
+    1.169055
+   ]
+  },
+  {
+   "commit": "e360537",
+   "parent": "17d7b0d",
+   "desc": "Halved TOTAL_BATCH_SIZE from 2**19 to 2**18 for more optimizer steps.",
+   "loop_status": "keep",
+   "loop_val": 1.054262,
+   "rerun_val": [
+    1.054835,
+    1.054002,
+    1.056634
+   ],
+   "rerun_test": [
+    1.054164,
+    1.053284,
+    1.05599
+   ]
+  },
+  {
+   "commit": "99239f0",
+   "parent": "e360537",
+   "desc": "Halved TOTAL_BATCH_SIZE to 2**17, DEVICE_BATCH_SIZE to 64.",
+   "loop_status": "keep",
+   "loop_val": 1.046094,
+   "rerun_val": [
+    1.047398,
+    1.04848,
+    1.04717
+   ],
+   "rerun_test": [
+    1.046871,
+    1.047797,
+    1.046525
+   ]
+  },
+  {
+   "commit": "145d3fe",
+   "parent": "99239f0",
+   "desc": "Halved total batch to 2**16, device batch to 32.",
+   "loop_status": "discard",
+   "loop_val": 1.056559,
+   "rerun_val": [
+    1.058824,
+    1.058129,
+    1.05639
+   ],
+   "rerun_test": [
+    1.05807,
+    1.057428,
+    1.055739
+   ]
+  },
+  {
+   "commit": "8eb672e",
+   "parent": "99239f0",
+   "desc": "Changed ASPECT_RATIO from 64 to 48 (narrower model).",
+   "loop_status": "discard",
+   "loop_val": 1.054304,
+   "rerun_val": [
+    1.053185,
+    1.052647,
+    1.055105
+   ],
+   "rerun_test": [
+    1.052493,
+    1.051948,
+    1.054401
+   ]
+  },
+  {
+   "commit": "fdd5d93",
+   "parent": "99239f0",
+   "desc": "Changed WINDOW_PATTERN from \"SSSL\" to \"SL\" (more full-context layers).",
+   "loop_status": "discard",
+   "loop_val": 1.046367,
+   "rerun_val": [
+    1.047298,
+    1.048392,
+    1.048103
+   ],
+   "rerun_test": [
+    1.046656,
+    1.04764,
+    1.047404
+   ]
+  },
+  {
+   "commit": "2c465d9",
+   "parent": "99239f0",
+   "desc": "Changed DEPTH from 8 to 7 layers.",
+   "loop_status": "keep",
+   "loop_val": 1.045437,
+   "rerun_val": [
+    1.046532,
+    1.047854,
+    1.042997
+   ],
+   "rerun_test": [
+    1.045946,
+    1.047132,
+    1.042325
+   ]
+  },
+  {
+   "commit": "965896a",
+   "parent": "2c465d9",
+   "desc": "Changed DEPTH from 7 to 6 layers.",
+   "loop_status": "discard",
+   "loop_val": 1.060726,
+   "rerun_val": [
+    1.057669,
+    1.060141,
+    1.061998
+   ],
+   "rerun_test": [
+    1.056857,
+    1.059424,
+    1.061158
+   ]
+  },
+  {
+   "commit": "eae267d",
+   "parent": "2c465d9",
+   "desc": "Changed HEAD_DIM from 128 to 64 (8 heads, same width).",
+   "loop_status": "discard",
+   "loop_val": 1.059224,
+   "rerun_val": [
+    1.057488,
+    1.059067,
+    1.057852
+   ],
+   "rerun_test": [
+    1.05679,
+    1.058336,
+    1.057296
+   ]
+  },
+  {
+   "commit": "750f217",
+   "parent": "2c465d9",
+   "desc": "Changed ASPECT_RATIO from 64 to 80 (wider model, 640 dim).",
+   "loop_status": "discard",
+   "loop_val": 1.052028,
+   "rerun_val": [
+    1.045238,
+    1.051141,
+    1.050203
+   ],
+   "rerun_test": [
+    1.044483,
+    1.050456,
+    1.049523
+   ]
+  },
+  {
+   "commit": "67793e5",
+   "parent": "2c465d9",
+   "desc": "Set FINAL_LR_FRAC from 0.05 to 0.02.",
+   "loop_status": "keep",
+   "loop_val": 1.045051,
+   "rerun_val": [
+    1.046217,
+    1.04695,
+    1.042937
+   ],
+   "rerun_test": [
+    1.045529,
+    1.046242,
+    1.042211
+   ]
+  },
+  {
+   "commit": "c3b09ec",
+   "parent": "67793e5",
+   "desc": "Set FINAL_LR_FRAC from 0.02 to 0.0.",
+   "loop_status": "discard",
+   "loop_val": 1.046341,
+   "rerun_val": [
+    1.046506,
+    1.047964,
+    1.043361
+   ],
+   "rerun_test": [
+    1.045946,
+    1.047246,
+    1.042759
+   ]
+  },
+  {
+   "commit": "447e24a",
+   "parent": "67793e5",
+   "desc": "Changed Adam beta2 from 0.95 to 0.9.",
+   "loop_status": "discard",
+   "loop_val": 1.046369,
+   "rerun_val": [
+    1.046515,
+    1.047695,
+    1.043438
+   ],
+   "rerun_test": [
+    1.045804,
+    1.047033,
+    1.042842
+   ]
+  },
+  {
+   "commit": "b5ad031",
+   "parent": "67793e5",
+   "desc": "Lowered token embedding Adam LR from 0.8 to 0.6.",
+   "loop_status": "discard",
+   "loop_val": 1.046858,
+   "rerun_val": [
+    1.046316,
+    1.047549,
+    1.043109
+   ],
+   "rerun_test": [
+    1.045568,
+    1.046751,
+    1.042435
+   ]
+  },
+  {
+   "commit": "f76d888",
+   "parent": "67793e5",
+   "desc": "Set WARMDOWN_RATIO from 0.5 to 0.6 in the current best config.",
+   "loop_status": "discard",
+   "loop_val": 1.045553,
+   "rerun_val": [
+    1.044717,
+    1.046092,
+    1.041681
+   ],
+   "rerun_test": [
+    1.044057,
+    1.04549,
+    1.041032
+   ]
+  },
+  {
+   "commit": "aa7eec5",
+   "parent": "67793e5",
+   "desc": "Set WARMUP_RATIO from 0.0 to 0.02 for a short LR warmup.",
+   "loop_status": "discard",
+   "loop_val": 1.04717,
+   "rerun_val": [
+    1.045627,
+    1.047537,
+    1.045068
+   ],
+   "rerun_test": [
+    1.044942,
+    1.046691,
+    1.044361
+   ]
+  }
+ ]
+}

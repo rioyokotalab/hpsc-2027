@@ -1,0 +1,5 @@
+data: prepared in this job, 2 shards (42 s)  [lab NVIDIA A100 80GB PCIe, not TSUBAME]
+A seed 1  batch 2^19  warmdown 0.5  val_bpb: 1.507904 num_steps: 76  wall 107 s
+B seed 1  batch 2^18  warmdown 0.5  val_bpb: 1.277650 num_steps: 139  wall 102 s
+C seed 1  batch 2^18  warmdown 0.75  val_bpb: 1.303347 num_steps: 139  wall 102 s
+job: 353 s
