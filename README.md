@@ -59,6 +59,10 @@ git push origin main
 | 12 | `12_science/my_graph.py` (start from a copy of `70_graph.py`) and `12_science/homework.md` |
 | 13 | `13_failures/my_resume.py` (start from a copy of `70_resume.py`) and `13_failures/homework.md` |
 
+## Final report
+
+Assigned in Lecture 10: a matrix multiplication on the H100's Tensor Cores, as fast as you can make it, starting from `final_report/13_tensorcore.cu` (see `final_report/README.md`). Commit `final_report/` with your kernel and `report.md`, then push to your fork.
+
 ## Building on TSUBAME4.0
 
 Build on the login node and run on a GPU node with a short batch job:
