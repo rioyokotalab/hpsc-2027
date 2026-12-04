@@ -1,0 +1,6 @@
+## 5. stop at step 150, resume with everything / with the weights only
+{"step": 150, "loss": 1.7493900060653687, "bits": "0x1.bfd8060000000p+0", "gnorm": 0.23854899406433105, "w": null, "alloc_MB": 28.5, "reserved_MB": 499.1, "peak_MB": 382.2}
+{"done": 150, "s": 5.98, "ms_per_step": 9.3, "eval_loss": 1.7490665912628174, "param_bits": "0x1.0ffe78cd786bbp+10", "torch": "2.15.0+cu132", "cuda": "13.2", "cudnn": 92600, "gpu": "NVIDIA RTX A6000"}
+{"steps": [151, 300], "weights_first_differ": null, "loss_first_differ": null, "loss_steps_differ": 0, "max_loss_diff": 0.0, "final_weights_equal": true}
+{"steps": [151, 300], "weights_first_differ": 151, "loss_first_differ": 151, "loss_steps_differ": 150, "max_loss_diff": 0.08588576316833496, "final_weights_equal": false}
+t = 175 s

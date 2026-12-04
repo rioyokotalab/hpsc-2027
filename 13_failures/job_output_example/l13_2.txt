@@ -1,0 +1,8 @@
+## 2. out of memory (4 GB allowed)
+{"step": 400, "loss": 1.7354191541671753, "bits": "0x1.bc446e0000000p+0", "gnorm": 0.17392155528068542, "w": null, "alloc_MB": 865.3, "reserved_MB": 1270.9, "peak_MB": 1202.2}
+{"step": 800, "loss": 1.7012286186218262, "bits": "0x1.b383b80000000p+0", "gnorm": 0.18138888478279114, "w": null, "alloc_MB": 1704.2, "reserved_MB": 2076.2, "peak_MB": 2041.1}
+{"step": 1200, "loss": 1.7260301113128662, "bits": "0x1.b9dd1c0000000p+0", "gnorm": 0.14898885786533356, "w": null, "alloc_MB": 2543.0, "reserved_MB": 2948.6, "peak_MB": 2879.9}
+{"step": 1600, "loss": 1.747941493988037, "bits": "0x1.bf79180000000p+0", "gnorm": 0.13394084572792053, "w": null, "alloc_MB": 3381.9, "reserved_MB": 3753.9, "peak_MB": 3718.8}
+{"step": 1715, "error": "OutOfMemoryError", "msg": "CUDA out of memory", "alloc_MB": 3825.7}
+{"step": 1, "error": "OutOfMemoryError", "msg": "CUDA out of memory", "alloc_MB": 3875.3}
+t = 42 s

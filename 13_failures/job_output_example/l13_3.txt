@@ -1,0 +1,8 @@
+## 3. nan
+{"step": 32, "loss": NaN, "bits": "nan", "gnorm": NaN, "w": null, "alloc_MB": 28.5, "reserved_MB": 461.4, "peak_MB": 365.4}
+{"step": 32, "error": "loss is not finite", "first_nonfinite_module": null, "empty_documents_in_batch": [1059]}
+{"step": 100, "loss": 1.781689167022705, "bits": "0x1.c81cc80000000p+0", "gnorm": 0.24819114804267883, "w": null, "alloc_MB": 28.5, "reserved_MB": 461.4, "peak_MB": 365.4}
+{"step": 147, "loss": NaN, "bits": "nan", "gnorm": NaN, "w": null, "alloc_MB": 28.5, "reserved_MB": 461.4, "peak_MB": 365.4}
+{"step": 147, "error": "loss is not finite", "first_nonfinite_module": null, "empty_documents_in_batch": [1059]}
+{"docs": [1059], "lengths": [0], "loss": NaN}
+t = 69 s

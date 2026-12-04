@@ -1,0 +1,6 @@
+## 4. same seed, twice: default, then deterministic
+{"steps": [1, 300], "weights_first_differ": 1, "loss_first_differ": 22, "loss_steps_differ": 52, "max_loss_diff": 2.384185791015625e-07, "final_weights_equal": false}
+{"steps": [1, 300], "weights_first_differ": null, "loss_first_differ": null, "loss_steps_differ": 0, "max_loss_diff": 0.0, "final_weights_equal": true}
+{"done": 300, "s": 7.77, "ms_per_step": 9.77, "eval_loss": 1.7304701805114746, "param_bits": "0x1.0bb5147e5a7e6p+10", "torch": "2.15.0+cu132", "cuda": "13.2", "cudnn": 92600, "gpu": "NVIDIA RTX A6000"}
+{"done": 300, "s": 7.64, "ms_per_step": 10.17, "eval_loss": 1.7304701805114746, "param_bits": "0x1.0bb515fb48db6p+10", "torch": "2.15.0+cu132", "cuda": "13.2", "cudnn": 92600, "gpu": "NVIDIA RTX A6000"}
+t = 134 s
