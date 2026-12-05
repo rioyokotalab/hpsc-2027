@@ -11,7 +11,7 @@ The Python programs use the environment of Lecture 3 (`~/hpsc-venv`, see `../03_
 
 ```
 cd 13_failures
-qsub -g <group> job.sh              # hands-on: one GPU, about 3 min; writes l13_1.txt ... l13_5.txt
+qsub -g <group> job.sh              # hands-on: one GPU, about 5 min; writes l13_1.txt ... l13_5.txt
 cp 70_resume.py my_resume.py        # homework (edit my_resume.py)
 qsub -g <group> hw_job.sh           # runs python check_resume.py my_resume.py
 ```

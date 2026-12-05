@@ -1,10 +1,10 @@
 #!/bin/sh
-# Lecture 13 hands-on: planted failures, one H100, about 3 min. Submit it at the start of the lecture.
+# Lecture 13 hands-on: planted failures, one H100, about 5 min. Submit it at the start of the lecture.
 # Each section is written to its own file l13_1.txt ... l13_5.txt; open a file only when the lecture asks for it.
 #   qsub -g <group> job.sh
 #$ -cwd
 #$ -l gpu_1=1
-#$ -l h_rt=0:05:00
+#$ -l h_rt=0:10:00
 #$ -N l13failures
 . /etc/profile.d/modules.sh
 module load python/3.14.10 cuda/13.1.1 2>/dev/null
