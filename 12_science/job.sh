@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lecture 12 hands-on: the FNO and the Fourier solver on the same 200 test flows, one H100, < 5 min
+# Lecture 12 hands-on: the FNO and the Fourier solver on the same 200 test flows, one H100, about 1 min (53 s on TSUBAME4.0)
 #   qsub -g <group> job.sh
 #$ -cwd
 #$ -l gpu_1=1

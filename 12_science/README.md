@@ -13,7 +13,7 @@ The Python programs use the environment of Lecture 3 (`~/hpsc-venv`, see `../03_
 ```
 cd 12_science
 python 00_burgers1d.py              # step 4 of the 12 steps (any computer, needs matplotlib)
-qsub -g <group> job.sh              # hands-on: one GPU job, about 2 min
+qsub -g <group> job.sh              # hands-on: one GPU job, about 1 min
 python check_graph.py my_graph.py   # homework checker (GPU; run it in a job)
 ```
 
@@ -27,9 +27,9 @@ python check_graph.py my_graph.py   # homework checker (GPU; run it in a job)
 | `train.py` | trains the FNO (500 epochs, 1,000 training + 200 validation flows) |
 | `eval.py` | the FNO and 11 solver settings (grid, Δt) on the same flows: error (relative L2 over t = 1..T, per flow, averaged) and time per flow, one flow alone and all at once |
 | `extras.py` | time per step vs grid and batch, kernels per step (profiler), error growth from a small change |
-| `fno_ns.pt` | the trained FNO of the class run |
+| `fno_ns.pt` | the trained FNO of the class run (TSUBAME4.0 H100, job 9694118: data 62 s, training 1.9 h) |
 | `job.sh` | hands-on: 200 test flows (seed 21) + `eval.py` |
-| `job_output_example.txt` | the class run's output of the same steps (lab RTX A6000) |
+| `job_output_example.txt` | output of `job.sh` on a TSUBAME4.0 H100 (job 9698448, about 1 min) |
 | `70_graph.py`, `check_graph.py`, `hw_job.sh` | homework: capture one solver step in a CUDA Graph, its checker, and the job that runs both |
 
 ## Homework

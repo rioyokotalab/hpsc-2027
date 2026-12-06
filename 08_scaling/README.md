@@ -2,15 +2,17 @@
 
 What leaving the node costs: one message, an all-reduce and DDP training of a 1.5B GPT,
 measured on two TSUBAME4.0 nodes (8 H100s, four InfiniBand NDR200 NICs per node).
-GPU time is shared in this lecture: the job below runs once for the whole class, and its output is
-`job_output_example.txt`. The exercises and the homework use that file; you do not need to submit a job.
+Your job, `job.sh`, takes two nodes for about 3 minutes and measures Exercises 1 and 2 (ping-pong and all-reduce);
+its output is `l08job.o<job number>`. The DDP training of Exercise 3 and the NCCL variants run once for the whole
+class (`class_run.sh`); their output is `job_output_example.txt`, which the homework also uses.
 The Python programs use the environment of Lecture 3 (`~/hpsc-venv`, see `../03_python/README.md`).
 
 ## Run
 
 ```
 cd 08_scaling
-qsub -g <group> job.sh                 # the class run: two nodes, about 10 min (TA only)
+qsub -g <group> job.sh                 # your job, at the start of class: two nodes, about 3 min
+qsub -g <group> class_run.sh           # the class run: two nodes, about 10 min (TA only)
 python check_model.py 30_model.py      # Homework: no GPU, runs anywhere
 ```
 
@@ -21,9 +23,10 @@ python check_model.py 30_model.py      # Homework: no GPU, runs anywhere
 | `10_allreduce.py` | all-reduce on 8 GPUs in two nodes and on subsets (one node; 1 + 1, 2 + 2 GPUs), 16 B to 1 GiB; with `all`, 8 GPUs only (Exercise 2) |
 | `20_scaling.py` | DDP step, the same step without communication (`no_sync`) and one all-reduce of all gradients, on 1, 2, 4, 8 GPUs (Exercise 3) |
 | `gpt.py` | the GPT of Lectures 6 and 7 |
-| `job.sh` | the class run, with NCCL's ring, tree and a single NIC |
+| `job.sh` | your job: `00_pingpong.py` and `10_allreduce.py` on two nodes (Exercises 1 and 2) |
+| `class_run.sh` | the class run: also NCCL's ring, tree and a single NIC, and `20_scaling.py` |
 | `30_model.py`, `check_model.py` | Homework: a model of the DDP step, checked against the class run, then extended to 16 and 64 GPUs |
-| `job_output_example.txt` | output of `job.sh` on two nodes |
+| `job_output_example.txt` | output of `class_run.sh` on two nodes |
 
 ## Homework
 
